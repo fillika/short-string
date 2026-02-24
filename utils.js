@@ -12,7 +12,7 @@ function generateTestData(count, min = MIN_VALUE, max = MAX_VALUE) {
 
 function generateOneSign() {
     const result = []
-    for (let i = 0; i < 10; i++) {
+    for (let i = MIN_VALUE; i < 10; i++) {
         result.push(i);
     }
     return result;
@@ -42,10 +42,15 @@ function generateThreeCopy() {
     return result;
 }
 
+function numberToBits(num, bits) {
+    return num.toString(2).padStart(bits, "0");
+}
+
 module.exports = { 
     generateTestData,
     generateOneSign,
     generateTwoSigns,
     generateThreeSigns,
-    generateThreeCopy
+    generateThreeCopy,
+    numberToBits,
 };
